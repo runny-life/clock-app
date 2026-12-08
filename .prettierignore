@@ -1,0 +1,18 @@
+dist
+build
+coverage
+.vite
+.cache
+
+node_modules
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# Служебное
+.husky/_
+.git
+*.min.js
+*.min.css
+
+public
