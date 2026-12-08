@@ -1,0 +1,47 @@
+@use 'sass:math';
+@use 'sass:map';
+@use 'sass:list';
+@use 'sass:meta';
+@use 'sass:color';
+
+$base-font-size: 16 !default;
+$min-viewport: 375 !default;
+$max-viewport: 1440 !default;
+$design-width: 1440 !default;
+
+@function strip-unit($value) {
+  @if meta.type-of($value) == 'number' and not math.is-unitless($value) {
+    @return math.div($value, $value * 0 + 1);
+  }
+  @return $value;
+}
+
+@function round-to($value, $digits: 4) {
+  $factor: math.pow(10, $digits);
+  @return math.div(math.round($value * $factor), $factor);
+}
+
+@function rem($px, $base: $base-font-size) {
+  $value: strip-unit($px);
+  @if $value == 0 {
+    @return 0;
+  }
+  @return round-to(math.div($value, $base)) * 1rem;
+}
+
+@function fluid($min, $max, $min-vw: $min-viewport, $max-vw: $max-viewport) {
+  $min: strip-unit($min);
+  $max: strip-unit($max);
+  $min-vw: strip-unit($min-vw);
+  $max-vw: strip-unit($max-vw);
+
+  $slope: math.div($max - $min, $max-vw - $min-vw);
+  $intercept: $min - $slope * $min-vw;
+
+  $lower: math.min($min, $max);
+  $upper: math.max($min, $max);
+
+  $preferred: calc(#{rem($intercept)} + #{round-to($slope * 100)}vw);
+
+  @return clamp(#{rem($lower)}, #{$preferred}, #{rem($upper)});
+}

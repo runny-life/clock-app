@@ -1,0 +1,35 @@
+@use '../abstracts' as *;
+
+body {
+  @include text-preset-6;
+
+  font-family: $ff-base;
+  color: $color-neutral-0;
+}
+
+#root {
+  position: relative;
+  z-index: 0;
+  min-height: 100dvh;
+  background-image: url('@/assets/images/mobile/bg-image-daytime.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  @include tablet {
+    background-image: url('@/assets/images/tablet/bg-image-daytime.jpg');
+  }
+
+  @include desktop {
+    background-image: url('@/assets/images/desktop/bg-image-daytime.jpg');
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    background: $color-neutral-900;
+    opacity: 0.4;
+  }
+}

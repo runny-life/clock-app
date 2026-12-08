@@ -1,0 +1,14 @@
+@use 'functions' as *;
+
+$color-neutral-0: #ffffff;
+$color-neutral-500: #808080;
+$color-neutral-800: #303030;
+$color-neutral-900: #000000;
+
+$ff-base: 'Inter', sans-serif;
+$fw-light: 300;
+$fw-regular: 400;
+$fw-bold: 700;
+
+$tablet: rem(768px);
+$desktop: rem(1280px);
