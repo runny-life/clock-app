@@ -1,0 +1,46 @@
+.quote {
+  display: flex;
+  align-items: start;
+  gap: rem(16px);
+  max-width: rem(574px);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: rem(12px);
+}
+
+.author {
+  @include text-preset-7;
+}
+
+.refreshButton {
+  position: relative;
+  flex-shrink: 0;
+  width: rem(18px);
+  height: rem(18px);
+  background: none;
+  border: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: rem(44px);
+    height: rem(44px);
+  }
+
+  & img {
+    transition: rotate 0.3s ease;
+  }
+
+  @include hover {
+    & img {
+      rotate: 90deg;
+    }
+  }
+}
