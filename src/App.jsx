@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import styles from './App.module.scss';
 import Quote from '@/components/Quote/Quote.jsx';
 import quoteAPI from '@/api/quoteAPI.js';
+import Error from '@/components/Error/Error.jsx';
 
 function App() {
   const [quote, setQuote] = useState(null);
@@ -29,7 +30,7 @@ function App() {
   return (
     <main className={styles.main}>
       {loading && <p>Loading...</p>}
-      {error && <p>{error}</p>}
+      {error && <Error message={error} onRetry={refreshQuote} />}
       {!loading && !error && (
         <Quote quote={quote} onClickRefreshButton={refreshQuote} />
       )}
