@@ -1,0 +1,10 @@
+.main {
+  position: relative;
+  padding-inline: fluid(16px, 64px, 375px, 768px);
+  padding-block: fluid(32px, 64px, 375px, 768px);
+  z-index: 100;
+
+  @include desktop {
+    padding-inline: fluid(64px, 165px, 768px, 1280px);
+  }
+}

@@ -1,6 +1,6 @@
-import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
-import * as path from 'node:path'
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
+import * as path from 'node:path';
 
 export default defineConfig({
   base: '/ecommerce-product-page/',
@@ -20,4 +20,4 @@ export default defineConfig({
       },
     },
   },
-})
+});

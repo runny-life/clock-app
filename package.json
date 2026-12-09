@@ -29,6 +29,8 @@
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
     "prettier": "^3.10.2",
+    "saas": "^1.0.0",
+    "sass-embedded": "^1.108.2",
     "vite": "^8.4.0"
   },
   "lint-staged": {
