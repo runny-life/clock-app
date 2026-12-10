@@ -27,6 +27,17 @@ function App() {
     loadQuote();
   }, [loadQuote]);
   const onClickOpenContent = () => setOpenContent(!openContent);
+  function getDayOfYear(date = new Date()) {
+    const utcDate = Date.UTC(
+      date.getFullYear(),
+      date.getMonth(),
+      date.getDate(),
+    );
+    const utcStartOfYear = Date.UTC(date.getFullYear(), 0, 1);
+    const msPerDay = 24 * 60 * 60 * 1000;
+
+    return Math.floor((utcDate - utcStartOfYear) / msPerDay) + 1;
+  }
 
   useEffect(() => {
     loadQuote();
@@ -37,12 +48,15 @@ function App() {
       .getLocation()
       .then((result) => {
         const location = result.data.location;
+        const date = new Date();
 
         setLocation({
           countryCode: location.country?.alpha2,
           city: location.city?.name,
           code: result.data.timezone.code,
           timezone: result.data.timezone.id,
+          dayWeek: date.getDay(),
+          dayOfYear: getDayOfYear(date),
         });
       })
       .catch((err) => {
@@ -51,6 +65,7 @@ function App() {
       .finally(() => setLocationLoading(false));
   }, []);
 
+  console.log(location);
   return (
     <main className={styles.main}>
       <section className={styles.time}>
