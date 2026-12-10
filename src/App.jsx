@@ -27,7 +27,8 @@ function App() {
     loadQuote();
   }, [loadQuote]);
   const onClickOpenContent = () => setOpenContent(!openContent);
-  function getDayOfYear(date = new Date()) {
+
+  function getDayOfYear(date) {
     const utcDate = Date.UTC(
       date.getFullYear(),
       date.getMonth(),
@@ -37,6 +38,22 @@ function App() {
     const msPerDay = 24 * 60 * 60 * 1000;
 
     return Math.floor((utcDate - utcStartOfYear) / msPerDay) + 1;
+  }
+  function getISOWeek(date) {
+    const target = new Date(
+      Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()),
+    );
+
+    // Делаем воскресенье 7-м днём вместо 0-го
+    const dayNum = target.getUTCDay() || 7;
+
+    // Сдвигаем дату на четверг текущей недели (определяет год недели по ISO)
+    target.setUTCDate(target.getUTCDate() + 4 - dayNum);
+
+    const yearStart = new Date(Date.UTC(target.getUTCFullYear(), 0, 1));
+    const msPerDay = 86400000;
+
+    return Math.ceil(((target - yearStart) / msPerDay + 1) / 7);
   }
 
   useEffect(() => {
@@ -57,6 +74,7 @@ function App() {
           timezone: result.data.timezone.id,
           dayWeek: date.getDay(),
           dayOfYear: getDayOfYear(date),
+          weekNumber: getISOWeek(date),
         });
       })
       .catch((err) => {
