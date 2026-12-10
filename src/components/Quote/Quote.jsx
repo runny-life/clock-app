@@ -1,9 +1,13 @@
 import styles from './Quote.module.scss';
 import refreshIcon from '@/assets/images/desktop/icon-refresh.svg';
+import Error from '@/components/Error/Error.jsx';
 
-export default function Quote({ quote, onClickRefreshButton }) {
+export default function Quote({ quote, onClickRefreshButton, loading, error }) {
+  if (loading) return <p>Loading...</p>;
+  if (error) return <Error message={error} onRetry={onClickRefreshButton} />;
+
   return (
-    <article className={styles.quote}>
+    <div className={styles.quote}>
       <blockquote className={styles.content}>
         <p>{`"${quote.quote}"`}</p>
         <footer className={styles.author}>{quote.author}</footer>
@@ -16,6 +20,6 @@ export default function Quote({ quote, onClickRefreshButton }) {
       >
         <img src={refreshIcon} alt="" />
       </button>
-    </article>
+    </div>
   );
 }

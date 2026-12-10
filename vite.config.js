@@ -3,7 +3,6 @@ import { defineConfig } from 'vite';
 import * as path from 'node:path';
 
 export default defineConfig({
-  base: '/ecommerce-product-page/',
   plugins: [react()],
   server: {
     open: true,

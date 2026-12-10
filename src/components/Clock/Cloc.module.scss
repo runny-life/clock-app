@@ -1,0 +1,111 @@
+.clock {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: rem(64px);
+
+  @include tablet {
+    gap: rem(80px);
+  }
+
+  @include desktop {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: end;
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: rem(24px);
+
+  @include tablet {
+    gap: rem(40px);
+  }
+}
+
+.greeting {
+  @include text-preset-5;
+
+  display: flex;
+  align-items: center;
+  gap: rem(16px);
+}
+
+.greetingText {
+  & > span {
+    display: none;
+
+    @include tablet {
+      display: inline;
+    }
+  }
+}
+
+.time {
+  @include text-preset-1;
+}
+
+.timeCode {
+  @include text-preset-3;
+}
+
+.location {
+  @include text-preset-4;
+}
+
+.button {
+  @include text-preset-8;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: rem(12px);
+  height: rem(56px);
+  padding: rem(8px) rem(8px) rem(8px) rem(20px);
+  color: $color-neutral-900;
+  background: $color-neutral-0;
+  border-radius: 999px;
+  border: none;
+  transition: background-color 0.3s ease;
+
+  @include hover {
+    .icon {
+      background-color: $color-neutral-500;
+    }
+  }
+
+  &[aria-expanded='true'] {
+    .icon {
+      rotate: 180deg;
+    }
+  }
+}
+
+.icon {
+  position: relative;
+  width: rem(40px);
+  height: rem(40px);
+  background-color: $color-neutral-900;
+  border-radius: 50%;
+  transition:
+    background-color 0.2s ease,
+    rotate 0.2s ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: rem(14px);
+    height: rem(9px);
+    transform: translate(-50%, -50%);
+    background-image: url('@/assets/images/desktop/icon-arrow-down.svg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: transform 0.2s ease;
+  }
+}
