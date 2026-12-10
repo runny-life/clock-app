@@ -15,20 +15,6 @@ function App() {
   const [errorLocation, setErrorLocation] = useState(null);
   const [openContent, setOpenContent] = useState(false);
 
-  const loadQuote = useCallback(() => {
-    quoteAPI
-      .getQuote()
-      .then((data) => setQuote(data[0]))
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
-  }, []);
-  const refreshQuote = useCallback(() => {
-    setLoading(true);
-    setError(null);
-    loadQuote();
-  }, [loadQuote]);
-  const onClickOpenContent = () => setOpenContent(!openContent);
-
   function getDayOfYear(date) {
     const utcDate = Date.UTC(
       date.getFullYear(),
@@ -57,11 +43,14 @@ function App() {
     return Math.ceil(((target - yearStart) / msPerDay + 1) / 7);
   }
 
-  useEffect(() => {
-    loadQuote();
-  }, [loadQuote]);
-
-  useEffect(() => {
+  const loadQuote = useCallback(() => {
+    quoteAPI
+      .getQuote()
+      .then((data) => setQuote(data[0]))
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false));
+  }, []);
+  const loadLocation = useCallback(() => {
     locationAPI
       .getLocation()
       .then((result) => {
@@ -84,6 +73,27 @@ function App() {
       .finally(() => setLocationLoading(false));
   }, []);
 
+  const refreshQuote = useCallback(() => {
+    setLoading(true);
+    setError(null);
+    loadQuote();
+  }, [loadQuote]);
+  const refreshLocation = useCallback(() => {
+    setLocationLoading(true);
+    setErrorLocation(null);
+    loadLocation();
+  }, [loadLocation]);
+
+  const onClickOpenContent = () => setOpenContent(!openContent);
+
+  useEffect(() => {
+    loadQuote();
+  }, [loadQuote]);
+
+  useEffect(() => {
+    loadLocation();
+  }, [loadLocation]);
+
   return (
     <main className={styles.main}>
       <section className={styles.time}>
@@ -98,13 +108,15 @@ function App() {
         <Cloc
           location={location}
           loading={locationLoading}
-          onClickRefreshButton={refreshQuote}
+          onClickRefreshButton={refreshLocation}
           error={errorLocation}
           openContent={openContent}
           onClickOpenContent={onClickOpenContent}
         />
       </section>
-      {!locationLoading && <Info location={location} open={openContent} />}
+      {!locationLoading && !errorLocation && (
+        <Info location={location} open={openContent} />
+      )}
     </main>
   );
 }
