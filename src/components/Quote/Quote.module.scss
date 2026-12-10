@@ -3,6 +3,10 @@
   align-items: start;
   gap: rem(16px);
   max-width: rem(574px);
+
+  &[data-content-open='true'] {
+    display: none;
+  }
 }
 
 .content {

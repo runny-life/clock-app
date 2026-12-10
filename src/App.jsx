@@ -4,6 +4,7 @@ import Quote from '@/components/Quote/Quote.jsx';
 import quoteAPI from '@/api/quoteAPI.js';
 import locationAPI from '@/api/locationAPI.js';
 import Cloc from '@/components/Clock/Cloc.jsx';
+import Info from '@/components/Info/Info.jsx';
 
 function App() {
   const [quote, setQuote] = useState(null);
@@ -83,7 +84,6 @@ function App() {
       .finally(() => setLocationLoading(false));
   }, []);
 
-  console.log(location);
   return (
     <main className={styles.main}>
       <section className={styles.time}>
@@ -92,6 +92,7 @@ function App() {
           onClickRefreshButton={refreshQuote}
           loading={loading}
           error={error}
+          contentOpen={openContent}
         />
 
         <Cloc
@@ -103,6 +104,7 @@ function App() {
           onClickOpenContent={onClickOpenContent}
         />
       </section>
+      {!locationLoading && <Info location={location} open={openContent} />}
     </main>
   );
 }

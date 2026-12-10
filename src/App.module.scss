@@ -1,19 +1,23 @@
 .main {
   position: relative;
   display: flex;
+  flex-direction: column;
+  flex: 1;
   min-height: 100dvh;
-  padding-inline: fluid(16px, 64px, 375px, 768px);
-  padding-block: fluid(32px, 64px, 375px, 768px);
   z-index: 100;
-
-  @include desktop {
-    padding-inline: fluid(64px, 165px, 768px, 1280px);
-  }
+  overflow: hidden;
 }
 
 .time {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  flex: 1;
   width: 100%;
+  padding-block: fluid(32px, 64px, 375px, 768px);
+  padding-inline: fluid(16px, 64px, 375px, 768px);
+
+  @include desktop {
+    padding-inline: fluid(64px, 165px, 768px, 1280px);
+  }
 }

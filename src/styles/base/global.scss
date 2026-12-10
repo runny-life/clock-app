@@ -9,6 +9,7 @@ body {
 
 #root {
   position: relative;
+  display: flex;
   z-index: 0;
   min-height: 100dvh;
   background-image: url('@/assets/images/mobile/bg-image-daytime.jpg');
