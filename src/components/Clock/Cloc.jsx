@@ -10,6 +10,7 @@ export default function Cloc({
   loading,
   onClickRefreshButton,
   openContent,
+  onClickOpenContent,
 }) {
   const now = useNow();
 
@@ -50,6 +51,7 @@ export default function Cloc({
         className={styles.button}
         type={'button'}
         aria-expanded={openContent}
+        onClick={onClickOpenContent}
       >
         {openContent ? 'less' : 'more'}
         <span className={styles.icon}></span>

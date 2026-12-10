@@ -12,7 +12,7 @@ function App() {
   const [location, setLocation] = useState(null);
   const [locationLoading, setLocationLoading] = useState(true);
   const [errorLocation, setErrorLocation] = useState(null);
-  const [openContent] = useState(false);
+  const [openContent, setOpenContent] = useState(false);
 
   const loadQuote = useCallback(() => {
     quoteAPI
@@ -26,6 +26,7 @@ function App() {
     setError(null);
     loadQuote();
   }, [loadQuote]);
+  const onClickOpenContent = () => setOpenContent(!openContent);
 
   useEffect(() => {
     loadQuote();
@@ -66,6 +67,7 @@ function App() {
           onClickRefreshButton={refreshQuote}
           error={errorLocation}
           openContent={openContent}
+          onClickOpenContent={onClickOpenContent}
         />
       </section>
     </main>
