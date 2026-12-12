@@ -1,7 +1,7 @@
 const URL_API = 'https://api.api-ninjas.com/v2/randomquotes';
-const KEY = '98Gbt7Aj9UE9GlVi45EGArLxbA3tngqAZc39NNbH';
+const API_KEY = import.meta.env.VITE_API_NINJAS_KEY;
 
-const headers = { 'X-Api-Key': KEY };
+const headers = { 'X-Api-Key': API_KEY };
 
 const quoteAPI = {
   getQuote: () => {

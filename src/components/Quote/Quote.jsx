@@ -1,6 +1,6 @@
 import styles from './Quote.module.scss';
 import refreshIcon from '@/assets/images/desktop/icon-refresh.svg';
-import Error from '@/components/Error/Error.jsx';
+import ErrorMessage from '@/components/ErrorMessage/ErrorMessage.jsx';
 
 export default function Quote({
   quote,
@@ -10,7 +10,8 @@ export default function Quote({
   contentOpen,
 }) {
   if (loading) return <p>Loading...</p>;
-  if (error) return <Error message={error} onRetry={onClickRefreshButton} />;
+  if (error)
+    return <ErrorMessage message={error} onRetry={onClickRefreshButton} />;
 
   return (
     <div className={styles.quote} data-content-open={contentOpen}>

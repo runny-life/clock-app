@@ -3,9 +3,10 @@ import styles from './App.module.scss';
 import Quote from '@/components/Quote/Quote.jsx';
 import quoteAPI from '@/api/quoteAPI.js';
 import locationAPI from '@/api/locationAPI.js';
-import Cloc from '@/components/Clock/Cloc.jsx';
+import Clock from '@/components/Clock/Clock.jsx';
 import Info from '@/components/Info/Info.jsx';
-import { useNow } from '@/hooks/useNow.jsx';
+import { useNow } from '@/hooks/useNow.js';
+import { getDayOfYear, getISOWeek } from '@/utils/date.js';
 import { isNight } from '@/utils/timeOfDay.js';
 
 function App() {
@@ -16,34 +17,6 @@ function App() {
   const [locationLoading, setLocationLoading] = useState(true);
   const [errorLocation, setErrorLocation] = useState(null);
   const [openContent, setOpenContent] = useState(false);
-
-  function getDayOfYear(date) {
-    const utcDate = Date.UTC(
-      date.getFullYear(),
-      date.getMonth(),
-      date.getDate(),
-    );
-    const utcStartOfYear = Date.UTC(date.getFullYear(), 0, 1);
-    const msPerDay = 24 * 60 * 60 * 1000;
-
-    return Math.floor((utcDate - utcStartOfYear) / msPerDay) + 1;
-  }
-  function getISOWeek(date) {
-    const target = new Date(
-      Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()),
-    );
-
-    // Делаем воскресенье 7-м днём вместо 0-го
-    const dayNum = target.getUTCDay() || 7;
-
-    // Сдвигаем дату на четверг текущей недели (определяет год недели по ISO)
-    target.setUTCDate(target.getUTCDate() + 4 - dayNum);
-
-    const yearStart = new Date(Date.UTC(target.getUTCFullYear(), 0, 1));
-    const msPerDay = 86400000;
-
-    return Math.ceil(((target - yearStart) / msPerDay + 1) / 7);
-  }
 
   const loadQuote = useCallback(() => {
     quoteAPI
@@ -96,18 +69,21 @@ function App() {
       timeZone: location.timezone,
       hour: '2-digit',
       minute: '2-digit',
+      hourCycle: 'h23',
     });
   }, [location]);
   const formatterHour = useMemo(() => {
     if (!location) return null;
 
-    return new Intl.DateTimeFormat('ru-RU', {
+    return new Intl.DateTimeFormat('en-GB', {
       timeZone: location.timezone,
       hour: '2-digit',
       hourCycle: 'h23',
     });
   }, [location]);
-  const night = isNight(Number(formatterHour?.format(now)));
+
+  const hour = formatterHour ? Number(formatterHour.format(now)) : null;
+  const night = isNight(hour);
 
   useEffect(() => {
     loadQuote();
@@ -130,7 +106,7 @@ function App() {
           contentOpen={openContent}
         />
 
-        <Cloc
+        <Clock
           location={location}
           loading={locationLoading}
           onClickRefreshButton={refreshLocation}
@@ -138,8 +114,8 @@ function App() {
           openContent={openContent}
           onClickOpenContent={onClickOpenContent}
           formatterTime={formatterTime}
-          formatterHour={formatterHour}
           now={now}
+          hour={hour}
           night={night}
         />
       </section>

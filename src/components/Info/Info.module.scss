@@ -1,13 +1,3 @@
-[data-night='true'] {
-  .info {
-    color: $color-neutral-0;
-
-    &::before {
-      background: rgba(0, 0, 0, 0.4);
-    }
-  }
-}
-
 .info {
   position: relative;
   display: none;
@@ -88,4 +78,14 @@
 
 .text {
   @include text-preset-2;
+}
+
+[data-night='true'] {
+  .info {
+    color: $color-neutral-0;
+
+    &::before {
+      background: rgba(0, 0, 0, 0.4);
+    }
+  }
 }

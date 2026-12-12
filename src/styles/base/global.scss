@@ -7,20 +7,6 @@ body {
   color: $color-neutral-0;
 }
 
-[data-night='true'] {
-  #root {
-    background-image: url('@/assets/images/mobile/bg-image-nighttime.jpg');
-
-    @include tablet {
-      background-image: url('@/assets/images/tablet/bg-image-nighttime.jpg');
-    }
-
-    @include desktop {
-      background-image: url('@/assets/images/desktop/bg-image-nighttime.jpg');
-    }
-  }
-}
-
 #root {
   position: relative;
   display: flex;
@@ -46,5 +32,19 @@ body {
     z-index: 10;
     background: $color-neutral-900;
     opacity: 0.4;
+  }
+}
+
+[data-night='true'] {
+  #root {
+    background-image: url('@/assets/images/mobile/bg-image-nighttime.jpg');
+
+    @include tablet {
+      background-image: url('@/assets/images/tablet/bg-image-nighttime.jpg');
+    }
+
+    @include desktop {
+      background-image: url('@/assets/images/desktop/bg-image-nighttime.jpg');
+    }
   }
 }

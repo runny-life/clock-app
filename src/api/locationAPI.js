@@ -1,4 +1,4 @@
-const API_KEY = 'ipb_live_9ogpUtZa0K5APYYncg9FgDamE5tyN18k9pRjzHxR';
+const API_KEY = import.meta.env.VITE_IPBASE_API_KEY;
 const URL_API = 'https://api.ipbase.com/v2/info';
 
 const locationAPI = {

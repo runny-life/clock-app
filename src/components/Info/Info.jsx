@@ -21,7 +21,7 @@ export default function Info({ location, open }) {
             <dd className={styles.text}>{location.dayWeek}</dd>
           </div>
           <div className={styles.card}>
-            <dt className={styles.title}>Day of the year</dt>
+            <dt className={styles.title}>Week number</dt>
             <dd className={styles.text}>{location.weekNumber}</dd>
           </div>
         </dl>

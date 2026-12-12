@@ -5,7 +5,7 @@ export function timeOfDay(hour) {
 }
 
 export function isNight(hour) {
-  if (typeof hour !== 'number') return false;
+  if (hour === null) return false;
 
   return hour >= 18 || hour < 5;
 }
