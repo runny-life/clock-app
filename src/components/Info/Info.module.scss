@@ -1,11 +1,27 @@
+[data-night='true'] {
+  .info {
+    color: $color-neutral-0;
+
+    &::before {
+      background: rgba(0, 0, 0, 0.4);
+    }
+  }
+}
+
 .info {
   position: relative;
   display: none;
   padding-block: fluid(48px, 112px, 375px, 768px);
   padding-inline: fluid(16px, 64px, 375px, 768px);
   color: $color-neutral-800;
-  background: rgba(255, 255, 255, 0.5);
-  backdrop-filter: blur(40.774227142333984px);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(40px);
+  }
 
   @include tablet {
     padding-block: rem(80px);
@@ -28,8 +44,10 @@
 }
 
 .inner {
+  position: relative;
   flex-direction: row;
   gap: rem(40px);
+  z-index: 100;
 
   @include desktop {
     gap: rem(80px);

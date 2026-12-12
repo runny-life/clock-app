@@ -1,10 +1,12 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import styles from './App.module.scss';
 import Quote from '@/components/Quote/Quote.jsx';
 import quoteAPI from '@/api/quoteAPI.js';
 import locationAPI from '@/api/locationAPI.js';
 import Cloc from '@/components/Clock/Cloc.jsx';
 import Info from '@/components/Info/Info.jsx';
+import { useNow } from '@/hooks/useNow.jsx';
+import { isNight } from '@/utils/timeOfDay.js';
 
 function App() {
   const [quote, setQuote] = useState(null);
@@ -86,13 +88,38 @@ function App() {
 
   const onClickOpenContent = () => setOpenContent(!openContent);
 
+  const now = useNow();
+  const formatterTime = useMemo(() => {
+    if (!location) return null;
+
+    return new Intl.DateTimeFormat(navigator.language, {
+      timeZone: location.timezone,
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+  }, [location]);
+  const formatterHour = useMemo(() => {
+    if (!location) return null;
+
+    return new Intl.DateTimeFormat('ru-RU', {
+      timeZone: location.timezone,
+      hour: '2-digit',
+      hourCycle: 'h23',
+    });
+  }, [location]);
+  const night = isNight(Number(formatterHour?.format(now)));
+
   useEffect(() => {
     loadQuote();
   }, [loadQuote]);
-
   useEffect(() => {
     loadLocation();
   }, [loadLocation]);
+  useEffect(() => {
+    if (night) {
+      document.documentElement.setAttribute('data-night', night);
+    }
+  }, [night]);
 
   return (
     <main className={styles.main}>
@@ -112,6 +139,9 @@ function App() {
           error={errorLocation}
           openContent={openContent}
           onClickOpenContent={onClickOpenContent}
+          formatterTime={formatterTime}
+          formatterHour={formatterHour}
+          now={now}
         />
       </section>
       {!locationLoading && !errorLocation && (
