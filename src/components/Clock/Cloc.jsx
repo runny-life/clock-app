@@ -1,5 +1,6 @@
 import styles from './Cloc.module.scss';
 import iconSun from '@/assets/images/desktop/icon-sun.svg';
+import iconMoon from '@/assets/images/desktop/icon-moon.svg';
 import Error from '@/components/Error/Error.jsx';
 import { timeOfDay } from '@/utils/timeOfDay.js';
 
@@ -13,6 +14,7 @@ export default function Cloc({
   formatterTime,
   formatterHour,
   now,
+  night,
 }) {
   if (loading) return;
   if (error) return <Error message={error} onRetry={onClickRefreshButton} />;
@@ -21,7 +23,7 @@ export default function Cloc({
     <div className={styles.clock}>
       <div className={styles.content}>
         <div className={styles.greeting}>
-          <img src={iconSun} alt="" />
+          {night ? <img src={iconMoon} alt="" /> : <img src={iconSun} alt="" />}
           <span className={styles.greetingText}>
             {timeOfDay(Number(formatterHour.format(now)))}
             <span>, IT’S CURRENTLY</span>

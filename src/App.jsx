@@ -116,9 +116,7 @@ function App() {
     loadLocation();
   }, [loadLocation]);
   useEffect(() => {
-    if (night) {
-      document.documentElement.setAttribute('data-night', night);
-    }
+    document.documentElement.setAttribute('data-night', night);
   }, [night]);
 
   return (
@@ -142,6 +140,7 @@ function App() {
           formatterTime={formatterTime}
           formatterHour={formatterHour}
           now={now}
+          night={night}
         />
       </section>
       {!locationLoading && !errorLocation && (
