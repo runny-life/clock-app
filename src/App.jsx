@@ -1,30 +1,22 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import styles from './App.module.scss';
 import Quote from '@/components/Quote/Quote.jsx';
-import quoteAPI from '@/api/quoteAPI.js';
 import locationAPI from '@/api/locationAPI.js';
 import Clock from '@/components/Clock/Clock.jsx';
 import Info from '@/components/Info/Info.jsx';
 import { useNow } from '@/hooks/useNow.js';
 import { getDayOfYear, getISOWeek } from '@/utils/date.js';
 import { isNight } from '@/utils/timeOfDay.js';
+import { useQuote } from '@/hooks/useQuote.jsx';
 
 function App() {
-  const [quote, setQuote] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const { quote, error, loading, refreshQuote } = useQuote();
+
   const [location, setLocation] = useState(null);
   const [locationLoading, setLocationLoading] = useState(true);
   const [errorLocation, setErrorLocation] = useState(null);
   const [openContent, setOpenContent] = useState(false);
 
-  const loadQuote = useCallback(() => {
-    quoteAPI
-      .getQuote()
-      .then((data) => setQuote(data[0]))
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
-  }, []);
   const loadLocation = useCallback(() => {
     locationAPI
       .getLocation()
@@ -48,11 +40,6 @@ function App() {
       .finally(() => setLocationLoading(false));
   }, []);
 
-  const refreshQuote = useCallback(() => {
-    setLoading(true);
-    setError(null);
-    loadQuote();
-  }, [loadQuote]);
   const refreshLocation = useCallback(() => {
     setLocationLoading(true);
     setErrorLocation(null);
@@ -85,9 +72,6 @@ function App() {
   const hour = formatterHour ? Number(formatterHour.format(now)) : null;
   const night = isNight(hour);
 
-  useEffect(() => {
-    loadQuote();
-  }, [loadQuote]);
   useEffect(() => {
     loadLocation();
   }, [loadLocation]);
