@@ -1,50 +1,18 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import styles from './App.module.scss';
 import Quote from '@/components/Quote/Quote.jsx';
-import locationAPI from '@/api/locationAPI.js';
 import Clock from '@/components/Clock/Clock.jsx';
 import Info from '@/components/Info/Info.jsx';
-import { useNow } from '@/hooks/useNow.js';
-import { getDayOfYear, getISOWeek } from '@/utils/date.js';
+import { useNow } from '@/hooks/useNow.jsx';
 import { isNight } from '@/utils/timeOfDay.js';
 import { useQuote } from '@/hooks/useQuote.jsx';
+import { useGeoLocation } from '@/hooks/useGeoLocation.jsx';
 
 function App() {
   const { quote, error, loading, refreshQuote } = useQuote();
-
-  const [location, setLocation] = useState(null);
-  const [locationLoading, setLocationLoading] = useState(true);
-  const [errorLocation, setErrorLocation] = useState(null);
+  const { location, locationLoading, errorLocation, refreshLocation } =
+    useGeoLocation();
   const [openContent, setOpenContent] = useState(false);
-
-  const loadLocation = useCallback(() => {
-    locationAPI
-      .getLocation()
-      .then((result) => {
-        const location = result.data.location;
-        const date = new Date();
-
-        setLocation({
-          countryCode: location.country?.alpha2,
-          city: location.city?.name,
-          code: result.data.timezone.code,
-          timezone: result.data.timezone.id,
-          dayWeek: date.getDay(),
-          dayOfYear: getDayOfYear(date),
-          weekNumber: getISOWeek(date),
-        });
-      })
-      .catch((err) => {
-        setErrorLocation(err.message);
-      })
-      .finally(() => setLocationLoading(false));
-  }, []);
-
-  const refreshLocation = useCallback(() => {
-    setLocationLoading(true);
-    setErrorLocation(null);
-    loadLocation();
-  }, [loadLocation]);
 
   const onClickOpenContent = () => setOpenContent(!openContent);
 
@@ -72,9 +40,6 @@ function App() {
   const hour = formatterHour ? Number(formatterHour.format(now)) : null;
   const night = isNight(hour);
 
-  useEffect(() => {
-    loadLocation();
-  }, [loadLocation]);
   useEffect(() => {
     document.documentElement.setAttribute('data-night', night);
   }, [night]);
