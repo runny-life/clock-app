@@ -3,10 +3,10 @@ import styles from './App.module.scss';
 import Quote from '@/components/Quote/Quote.jsx';
 import Clock from '@/components/Clock/Clock.jsx';
 import Info from '@/components/Info/Info.jsx';
-import { useNow } from '@/hooks/useNow.jsx';
+import { useNow } from '@/hooks/useNow.js';
 import { isNight } from '@/utils/timeOfDay.js';
-import { useQuote } from '@/hooks/useQuote.jsx';
-import { useGeoLocation } from '@/hooks/useGeoLocation.jsx';
+import { useQuote } from '@/hooks/useQuote.js';
+import { useGeoLocation } from '@/hooks/useGeoLocation.js';
 
 function App() {
   const { quote, error, loading, refreshQuote } = useQuote();
