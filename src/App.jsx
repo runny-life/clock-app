@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import styles from './App.module.scss';
 import Quote from '@/components/Quote/Quote.jsx';
 import Clock from '@/components/Clock/Clock.jsx';
@@ -7,6 +7,7 @@ import { useNow } from '@/hooks/useNow.js';
 import { isNight } from '@/utils/timeOfDay.js';
 import { useQuote } from '@/hooks/useQuote.js';
 import { useGeoLocation } from '@/hooks/useGeoLocation.js';
+import { DateTime } from 'luxon';
 
 function App() {
   const { quote, error, loading, refreshQuote } = useQuote();
@@ -17,28 +18,12 @@ function App() {
   const onClickOpenContent = () => setOpenContent(!openContent);
 
   const now = useNow();
-  const formatterTime = useMemo(() => {
-    if (!location) return null;
-
-    return new Intl.DateTimeFormat(navigator.language, {
-      timeZone: location.timezone,
-      hour: '2-digit',
-      minute: '2-digit',
-      hourCycle: 'h23',
-    });
-  }, [location]);
-  const formatterHour = useMemo(() => {
-    if (!location) return null;
-
-    return new Intl.DateTimeFormat('en-GB', {
-      timeZone: location.timezone,
-      hour: '2-digit',
-      hourCycle: 'h23',
-    });
-  }, [location]);
-
-  const hour = formatterHour ? Number(formatterHour.format(now)) : null;
+  const dt = location
+    ? DateTime.fromMillis(now, { zone: location.timezone })
+    : null;
+  const hour = dt ? dt.hour : null;
   const night = isNight(hour);
+  const time = dt ? dt.toFormat('HH:mm') : null;
 
   useEffect(() => {
     document.documentElement.setAttribute('data-night', night);
@@ -62,10 +47,9 @@ function App() {
           error={errorLocation}
           openContent={openContent}
           onClickOpenContent={onClickOpenContent}
-          formatterTime={formatterTime}
-          now={now}
           hour={hour}
           night={night}
+          time={time}
         />
       </section>
       {!locationLoading && !errorLocation && (

@@ -11,10 +11,9 @@ export default function Clock({
   onClickRefreshButton,
   openContent,
   onClickOpenContent,
-  formatterTime,
-  now,
   hour,
   night,
+  time,
 }) {
   if (loading) return null;
   if (error) {
@@ -32,7 +31,7 @@ export default function Clock({
           </span>
         </div>
         <time className={styles.time}>
-          {formatterTime.format(now)}
+          {time}
           <span className={styles.timeCode}>{location.code}</span>
         </time>
         <p className={styles.location}>
