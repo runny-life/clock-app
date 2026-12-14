@@ -24,6 +24,9 @@ function App() {
   const hour = dt ? dt.hour : null;
   const night = isNight(hour);
   const time = dt ? dt.toFormat('HH:mm') : null;
+  const weekDay = dt ? dt.weekday : null;
+  const dayOfYear = dt ? dt.ordinal : null;
+  const weekNumber = dt ? dt.weekNumber : null;
 
   useEffect(() => {
     document.documentElement.setAttribute('data-night', night);
@@ -53,7 +56,13 @@ function App() {
         />
       </section>
       {!locationLoading && !errorLocation && (
-        <Info location={location} open={openContent} />
+        <Info
+          location={location}
+          open={openContent}
+          weekDay={weekDay}
+          dayOfYear={dayOfYear}
+          weekNumber={weekNumber}
+        />
       )}
     </main>
   );
