@@ -3,6 +3,7 @@ import { defineConfig } from 'vite';
 import * as path from 'node:path';
 
 export default defineConfig({
+  base: '/clock-app/',
   plugins: [react()],
   server: {
     open: true,

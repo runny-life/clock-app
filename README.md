@@ -36,7 +36,7 @@ Users should be able to:
 ### Links
 
 - Solution URL: [https://github.com/runny-life/clock-app](https://github.com/runny-life/clock-app)
-- Live Site URL: add your deployed site URL here
+- Live Site URL: [https://runny-life.github.io/clock-app/](https://runny-life.github.io/clock-app/)
 
 ## My process
 
