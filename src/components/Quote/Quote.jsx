@@ -10,18 +10,20 @@ export default function Quote({
   contentOpen,
 }) {
   if (loading) return <p>Loading...</p>;
-  if (error)
+  if (error) {
     return <ErrorMessage message={error} onRetry={onClickRefreshButton} />;
+  }
+  if (!quote) return null;
 
   return (
     <div className={styles.quote} data-content-open={contentOpen}>
       <blockquote className={styles.content}>
-        <p>{`"${quote.quote}"`}</p>
+        <p>“{quote.quote}”</p>
         <footer className={styles.author}>{quote.author}</footer>
       </blockquote>
       <button
         className={styles.refreshButton}
-        type={'button'}
+        type="button"
         aria-label="Refresh quote"
         onClick={onClickRefreshButton}
       >

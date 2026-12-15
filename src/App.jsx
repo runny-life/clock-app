@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
+import { DateTime } from 'luxon';
 import styles from './App.module.scss';
 import Quote from '@/components/Quote/Quote.jsx';
 import Clock from '@/components/Clock/Clock.jsx';
 import Info from '@/components/Info/Info.jsx';
 import { useNow } from '@/hooks/useNow.js';
-import { isNight } from '@/utils/timeOfDay.js';
 import { useQuote } from '@/hooks/useQuote.js';
 import { useGeoLocation } from '@/hooks/useGeoLocation.js';
-import { DateTime } from 'luxon';
+import { isNight } from '@/utils/timeOfDay.js';
 
 function App() {
   const { quote, error, loading, refreshQuote } = useQuote();
@@ -21,12 +21,13 @@ function App() {
   const dt = location
     ? DateTime.fromMillis(now, { zone: location.timezone })
     : null;
-  const hour = dt ? dt.hour : null;
+
+  const hour = dt?.hour ?? null;
   const night = isNight(hour);
-  const time = dt ? dt.toFormat('HH:mm') : null;
-  const weekDay = dt ? dt.weekday : null;
-  const dayOfYear = dt ? dt.ordinal : null;
-  const weekNumber = dt ? dt.weekNumber : null;
+  const time = dt?.toFormat('HH:mm');
+  const dayOfWeek = dt?.weekday;
+  const dayOfYear = dt?.ordinal;
+  const weekNumber = dt?.weekNumber;
 
   useEffect(() => {
     document.documentElement.setAttribute('data-night', night);
@@ -59,7 +60,7 @@ function App() {
         <Info
           location={location}
           open={openContent}
-          weekDay={weekDay}
+          dayOfWeek={dayOfWeek}
           dayOfYear={dayOfYear}
           weekNumber={weekNumber}
         />

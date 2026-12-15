@@ -30,7 +30,7 @@ export default function Clock({
             <span>, IT’S CURRENTLY</span>
           </span>
         </div>
-        <time className={styles.time}>
+        <time className={styles.time} dateTime={time}>
           {time}
           <span className={styles.timeCode}>{location.code}</span>
         </time>

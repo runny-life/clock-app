@@ -3,7 +3,7 @@ import styles from './Info.module.scss';
 export default function Info({
   location,
   open,
-  weekDay,
+  dayOfWeek,
   dayOfYear,
   weekNumber,
 }) {
@@ -12,7 +12,7 @@ export default function Info({
       <div className={styles.inner}>
         <dl className={styles.list}>
           <div className={styles.card}>
-            <dt className={styles.title}>CURRENT TIMEZONE</dt>
+            <dt className={styles.title}>Current timezone</dt>
             <dd className={styles.text}>{location.timezone}</dd>
           </div>
           <div className={styles.card}>
@@ -24,7 +24,7 @@ export default function Info({
         <dl className={styles.list}>
           <div className={styles.card}>
             <dt className={styles.title}>Day of the week</dt>
-            <dd className={styles.text}>{weekDay}</dd>
+            <dd className={styles.text}>{dayOfWeek}</dd>
           </div>
           <div className={styles.card}>
             <dt className={styles.title}>Week number</dt>

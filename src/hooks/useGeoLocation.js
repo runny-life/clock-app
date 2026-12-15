@@ -10,11 +10,11 @@ export function useGeoLocation() {
     locationAPI
       .getLocation()
       .then((result) => {
-        const location = result.data.location;
+        const place = result.data.location;
 
         setLocation({
-          countryCode: location.country?.alpha2,
-          city: location.city?.name,
+          countryCode: place.country?.alpha2,
+          city: place.city?.name,
           code: result.data.timezone.code,
           timezone: result.data.timezone.id,
         });

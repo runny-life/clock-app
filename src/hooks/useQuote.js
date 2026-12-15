@@ -9,7 +9,7 @@ export function useQuote() {
   const loadQuote = useCallback(() => {
     quoteAPI
       .getQuote()
-      .then((data) => setQuote(data[0]))
+      .then((data) => setQuote(data[0] ?? null))
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
   }, []);
